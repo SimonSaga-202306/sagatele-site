@@ -45,18 +45,24 @@
 - https://sagatele.com/products/stc-448xggm.html
 - https://sagatele.com/products/sth-8c48dx-hsi.html
 
-## Insights
+## Articles
 
-- https://sagatele.com/insights/strategic-inventory-procurement.html
-- https://sagatele.com/insights/marvell-vs-generic-switches.html
-- https://sagatele.com/insights/evaluate-switch-supplier.html
-- https://sagatele.com/insights/oem-odm-skd-ckd.html
-- https://sagatele.com/insights/industrial-vs-commercial-switch-selection.html
-- https://sagatele.com/insights/poe-budget-planning.html
-- https://sagatele.com/insights/chipset-allocation-tightens.html
-- https://sagatele.com/insights/five-questions-oem-agreement.html
-- https://sagatele.com/insights/public-safety-deployment-case.html
-- [Keep the Router. Reassess the Switch: A MikroTik Network Design Note](https://sagatele.com/insights/keep-router-reassess-switch.html) — October 2026, Technology
-- [How to Compare a Marvell-Based Switch with a MikroTik Model](https://sagatele.com/insights/compare-marvell-mikrotik-switches.html) — October 2026, Technology
-- [Keep the Router. Reassess the Switch: A MikroTik Network Design Note](https://sagatele.com/insights/keep-router-reassess-switch.html) — October 2026, Technology
-- [How to Compare a Marvell-Based Switch with a MikroTik Model](https://sagatele.com/insights/compare-marvell-mikrotik-switches.html) — October 2026, Technology
+- [Strategic Inventory for Telecom Procurement](https://sagatele.com/insights/strategic-inventory-procurement.html): How to assess chipset buffer stock, order-specific allocation, lead-time assumptions, and lifecycle exposure without treating a stock statement as a delivery guarantee.
+- [Marvell vs. Generic Switches: What Buyers Should Compare](https://sagatele.com/insights/marvell-vs-generic-switches.html): Model-level comparison framework for firmware, verified features, lifecycle, support, customization, and acceptance testing.
+- [Managed Switch Supplier Evaluation: RFQ Checklist](https://sagatele.com/insights/evaluate-switch-supplier.html): Procurement checklist for availability evidence, technical support, lifecycle communication, and recording confirmed facts versus estimates.
+- [OEM vs ODM vs SKD vs CKD: Key Differences](https://sagatele.com/insights/oem-odm-skd-ckd.html): Explains branding, design/customization scope, local assembly, ownership, quality, and contract responsibilities.
+- [Industrial vs. Commercial Ethernet Switches: How to Choose](https://sagatele.com/insights/industrial-vs-commercial-switch-selection.html): Selection framework for operating environment, temperature ratings, power architecture, mounting, and model-specific approvals.
+- [PoE Budget Planning: How to Size Switch Power](https://sagatele.com/insights/poe-budget-planning.html): Explains usable PoE delivery capacity, per-port limits, device demand, cable loss, concurrency, and project headroom.
+- [Chipset Allocation Risk: Switch Project Planning](https://sagatele.com/insights/chipset-allocation-tightens.html): Hypothetical 200-switch, 14-week project scenario with 40% near-term supply at week six; figures are illustrative, not market or inventory claims.
+- [OEM Switch Agreement: Five Supplier Questions](https://sagatele.com/insights/five-questions-oem-agreement.html): Due-diligence prompts for firmware ownership, end-of-life policy, customization, component supply, and quality-control evidence.
+- [Keep the Router, Reassess the Switch](https://sagatele.com/insights/keep-router-reassess-switch.html): A layer-by-layer approach to retaining an existing MikroTik router while evaluating a separate managed-switch role.
+- [Marvell-Based Switch vs. MikroTik: How to Compare](https://sagatele.com/insights/compare-marvell-mikrotik-switches.html): Exact-model comparison across hardware, firmware, management, lifecycle, and deployment acceptance tests.
+
+- [Planning a Pre-Wired Network Kit for Public-Safety Installations](https://sagatele.com/insights/public-safety-deployment-case.html) — project kit includes Mean Well 240-48, specified 10 km single-mode optics, mounting/enclosure, and Saga-preloaded configuration; power budget and ring failover require project validation.
+## Project Applications
+- [Planning a Pre-Wired Network Kit for Public-Safety Installations](https://sagatele.com/insights/public-safety-deployment-case.html): September 2026 application note for pre-wired node kits with Mean Well 240-48, 10 km optics, supplied mounting/enclosure, and Saga-preloaded configuration; design and failover remain project-specific.
+- [Dual-ring tunnel and metro infrastructure reference design](https://sagatele.com/insights/dual-ring-network-tunnel-metro-infrastructure.html): November 2026 application note; approx. 200-node design basis, STI-488XGGPM access profile, linked STH-8C48DX-HSI core, 10 km optics, Mean Well 240-48 supply, included mounting/enclosure and preloaded configuration.
+
+## Downloads — Reference Library
+- L3 Feature Matrix — Firmware 7.5.x: feature-status comparison for Marvell 98DX336S (PC3/AC5) and 98DX2538 (AC5+), spanning L3 routing and broader software management features. Verify exact SKU/firmware scope.
+- Technical Sales White Paper: technical-sales comparison of Marvell AC5/AC5+ with Realtek RTL9313, Microchip LAN969x, Broadcom BCM56170, and CENTEC CTC8096, including L2/L3/security/QoS/software/supply-chain topics and platform-selection guidance.
