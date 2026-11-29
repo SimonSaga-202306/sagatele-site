@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Do You Design a Dual-Ring Network for Tunnel and Metro Infrastructure? | Saga Telecom</title>
+<meta name="description" content="A complete reference solution for an approximately 200-node tunnel or metro network, with L2+ PoE access, redundant L3 core, 10 km optics, a Mean Well 240-48 supply and preloaded project configuration.">
+<meta name="keywords" content="dual ring network, tunnel network design, metro infrastructure switch, 200-node network, industrial PoE access, L3 core, SFP28 10G compatibility, network PoC">
+<link rel="canonical" href="https://sagatele.com/insights/dual-ring-network-tunnel-metro-infrastructure.html">
+<meta property="og:title" content="How Do You Design a Dual-Ring Network for Tunnel and Metro Infrastructure?">
+<meta property="og:description" content="A complete approximately 200-node tunnel or metro network solution: access/core roles, 10 km optics, bundled power and mounting, and project-preloaded configuration.">
+<meta property="og:url" content="https://sagatele.com/insights/dual-ring-network-tunnel-metro-infrastructure.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Saga Telecom">
+<meta property="og:image" content="https://sagatele.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Do You Design a Dual-Ring Network for Tunnel and Metro Infrastructure? | Saga Telecom">
+<meta name="twitter:description" content="A complete approximately 200-node linear infrastructure solution with L2+ PoE access, redundant L3 core, 10 km optics and preloaded configuration.">
+<meta name="twitter:image" content="https://sagatele.com/og-image.png">
+<meta name="theme-color" content="#f1efe9">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How Do You Design a Dual-Ring Network for Tunnel and Metro Infrastructure?","author":{"@type":"Organization","name":"Saga Telecom"},"publisher":{"@type":"Organization","name":"Saga Telecom","url":"https://sagatele.com"},"datePublished":"2026-11-01","dateModified":"2026-11-01","image":"https://sagatele.com/og-image.png","url":"https://sagatele.com/insights/dual-ring-network-tunnel-metro-infrastructure.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sagatele.com/"},{"@type":"ListItem","position":2,"name":"Project Applications","item":"https://sagatele.com/#/resources"},{"@type":"ListItem","position":3,"name":"Dual-Ring Metro Infrastructure"}]}
+</script>
+<style>
+:root{--ink:#1a1a18;--paper:#f1efe9;--deep:#e8e4da;--rl:#b9b3a4;--ac:#8a2e1f;--mono:"Courier New",Courier,monospace;--serif:"Times New Roman",Times,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.site-header{border-bottom:3px double var(--ink);padding:18px 0}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px}
+nav{font-family:var(--mono);font-size:12px;display:flex;gap:24px}nav a{color:var(--ink)}
+.breadcrumb{font-family:var(--mono);font-size:12px;color:#666;padding:16px 0;border-bottom:1px solid var(--rl)}
+.article-wrap{display:grid;grid-template-columns:1fr 300px;gap:72px;padding:56px 0 80px;align-items:start}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.01em;margin-bottom:20px;max-width:22ch}
+.lede{font-size:19px;line-height:1.65;color:#3a3a36;max-width:60ch;margin-bottom:24px}
+.meta{font-family:var(--mono);font-size:12px;color:#888;padding:16px 0;border-top:1px solid var(--rl);border-bottom:1px solid var(--rl);display:flex;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.body h2{font-size:24px;margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rl)}
+.body h3{font-size:19px;margin:28px 0 10px}
+.body p{line-height:1.8;color:#2a2a26;margin-bottom:20px;max-width:68ch}
+.body ul{list-style:none;margin:14px 0 20px;max-width:66ch}
+.body li{font-size:16px;line-height:1.7;padding:8px 0 8px 24px;position:relative;border-bottom:1px dotted var(--rl)}
+.body li:last-child{border-bottom:none}.body li:before{content:"—";position:absolute;left:0;color:var(--ac)}
+.callout{border:1.5px solid var(--ink);background:var(--deep);padding:22px 26px;margin:30px 0;max-width:66ch}
+.callout b{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);margin-bottom:8px}
+.callout p{font-size:15px;margin:0}
+.diagram{border:1.5px solid var(--ink);background:#faf8f4;padding:16px;margin:28px 0;overflow-x:auto}
+.diagram svg{width:100%;min-width:520px;height:auto;color:var(--ink)}
+.diagram figcaption{font-family:var(--mono);font-size:12px;color:#666;margin-top:8px}
+table{width:100%;border-collapse:collapse;border:1.5px solid var(--ink);margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:11px 14px;text-align:left}
+td{padding:11px 14px;border-bottom:1px solid var(--rl);border-right:1px solid var(--rl);vertical-align:top;color:#333}
+td:last-child{border-right:none}tr:last-child td{border-bottom:none}tr:nth-child(even) td{background:var(--deep)}
+aside{position:sticky;top:24px}
+.panel{border:1.5px solid var(--ink);background:var(--deep);padding:22px;margin-bottom:24px}
+.panel h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#555;border-bottom:1px solid var(--rl);padding-bottom:10px;margin-bottom:12px}
+.panel a{display:block;font-family:var(--mono);font-size:12px;color:var(--ink);padding:7px 0;border-bottom:1px dotted var(--rl)}.panel a:last-child{border-bottom:none}
+.cta{background:var(--ink);color:#ccc;padding:22px;margin-bottom:24px;font-size:14px}
+.cta a{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--paper);border:1px solid var(--paper);padding:10px;text-align:center}
+footer{border-top:3px double var(--ink);padding:36px 0;font-family:var(--mono);font-size:12px;color:#666}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.article-wrap{grid-template-columns:1fr;gap:40px}aside{position:static}h1{font-size:28px}.lede{font-size:17px}nav{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a href="/" class="brand"><div class="mark">ST</div>Saga Telecom</a>
+<nav><a href="/#/about">About</a><a href="/#/capabilities">Capabilities</a><a href="/#/resources">Resources</a><a href="/#/contact">Contact</a></nav>
+</div></header>
+<div class="wrap"><div class="breadcrumb"><a href="/">Home</a> / <a href="/#/resources">Resources</a> / Dual-Ring Network Design</div></div>
+
+<div class="wrap"><div class="article-wrap">
+<article>
+<div class="tag">Industrial · Ring Architecture · Reference Design</div>
+<h1>How Do You Design a Dual-Ring Network for Tunnel and Metro Infrastructure?</h1>
+<p class="lede">Linear infrastructure such as tunnels and metro corridors puts hundreds of field nodes along a single path. This is a reference architecture for keeping them online when a fiber, a node or an entire core site fails.</p>
+<div class="meta"><span>By Saga Telecom</span><span>November 2026</span><span>Audience: SIs · Integrators · Project Buyers</span></div>
+
+<div class="body">
+<p>Tunnels, metro lines and pipeline corridors share one awkward property: the network is long and thin. Cameras, emergency phones, sensors and signage are strung along kilometres of route, and a single cut can isolate everything beyond it. A dual-ring design can reduce reliance on any single fiber path when the routes are physically diverse and the ring and core redundancy are correctly designed. This article walks through the architecture, project-kit contents, key decisions and a BOM framework.</p>
+
+<h2 id="scenario">The scenario</h2>
+<p>The reference project behind this design looks like this:</p>
+<ul>
+<li>About 200 field access nodes along the route; one access switch per node is the current sizing assumption, subject to the approved node schedule</li>
+<li>Two redundant core sites joined over project-defined single-mode fiber routes; route length and physical diversity must be confirmed</li>
+<li>PoE endpoints (cameras or similar) at each node; confirm endpoint draw, PoE standard and the switch-wide power budget before sizing</li>
+<li>Each project kit includes a Mean Well 240-48 DC power supply; the upstream AC/UPS interface follows the site power design</li>
+<li>Integration with an existing NMS, including SNMP and API access</li>
+</ul>
+
+<h2 id="architecture">Reference architecture</h2>
+<figure class="diagram">
+<svg viewBox="0 0 640 210" role="img" aria-label="Dual-ring topology with two core switches and a chain of access nodes landing on both">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<line x1="150" y1="50" x2="490" y2="50" stroke-dasharray="7 5"/>
+<polyline points="105,76 105,150 160,150"/><line x1="160" y1="150" x2="230" y2="150"/><line x1="230" y1="150" x2="300" y2="150"/><line x1="300" y1="150" x2="370" y2="150"/><line x1="370" y1="150" x2="440" y2="150"/><polyline points="440,150 535,150 535,76"/>
+<polyline points="125,76 125,175 515,175 515,76" stroke="#8a2e1f"/>
+</g>
+<g fill="#f1efe9" stroke="currentColor" stroke-width="2">
+<rect x="50" y="26" width="100" height="50"/><rect x="490" y="26" width="100" height="50"/>
+<rect x="160" y="136" width="46" height="28"/><rect x="230" y="136" width="46" height="28"/><rect x="300" y="136" width="46" height="28"/><rect x="370" y="136" width="46" height="28"/><rect x="440" y="136" width="46" height="28"/>
+</g>
+<g font-family="Courier New,monospace" font-size="12" fill="currentColor" text-anchor="middle">
+<text x="100" y="56">L3 Core A</text><text x="540" y="56">L3 Core B</text>
+<text x="320" y="40">10 km single-mode optics</text>
+<text x="183" y="154">N1</text><text x="253" y="154">N2</text><text x="323" y="154">…</text><text x="393" y="154">N3</text><text x="463" y="154">Nn</text>
+<text x="320" y="198" fill="#8a2e1f">second ring (diverse fiber path)</text>
+</g></svg>
+<figcaption>Conceptual dual paths only. Confirm physical route diversity, ring termination, failure domains and core behavior against the approved topology; redundancy is not guaranteed by the diagram alone.</figcaption>
+</figure>
+<p>A dual-path design can reduce single-link failure exposure, but the failover mechanism depends on the final ring and core topology, protocol support and configuration. Set a project-specific recovery target and measure it repeatedly in a PoC; this note does not assume a convergence time.</p>
+
+<h2 id="decisions">Design decisions that matter</h2>
+<h3>1. Ring protection and core redundancy</h3>
+<p>Select the access-ring protection protocol and the core gateway-redundancy method only after checking the final topology, interoperability requirements, and support in the selected hardware and software versions. ERPS (G.8032), RSTP, and VRRP are design options to validate—not confirmed project selections.</p>
+<h3>2. The access node</h3>
+<p>The project-provided working model is <strong>STI-488XGGPM</strong>: four 10G optical ports, eight PoE ports and L2+ management. The intended port mapping and the exact orderable SKU should be confirmed against the approved model datasheet. Size PoE from the endpoints’ maximum draw and the switch-wide budget; see our <a href="/insights/poe-budget-planning.html">PoE budget guide</a>.</p>
+<h3>3. Optics and distance</h3>
+<p>The core reference is <a href="/products/sth-8c48dx-hsi.html">STH-8C48DX-HSI</a> (48 × 25G SFP28 and 8 × 100G QSFP28). Its 25G SFP28 ports can be configured to operate at 10G with suitable 10G SFP+ optics. The project kit includes 10 km single-mode SFP/SFP+ modules for the specified links, with form factor matched to the port rate. Confirm that the link budget and actual route suit the selected 10 km optics.</p>
+<h3>4. Power and alarms</h3>
+<p>Each kit includes a Mean Well 240-48 DC power supply. Saga coordinates the supply, site mounting or enclosure, device connections and upstream AC/UPS handoff as one project solution rather than shipping switch hardware alone.</p>
+<h3>5. Is optical bypass needed?</h3>
+<p>Optical bypass keeps a chain alive when a node loses power. In a properly dual-homed ring the alternate path already covers that case, so bypass becomes optional rather than essential. It remains useful on single-path segments.</p>
+<h3>6. Management and NMS integration</h3>
+<p>Field operators want Web for commissioning and CLI for scripting, while the control room wants SNMP. Confirm MIB availability, and whether the project needs an open API for its own NMS. Check the CLI manual version against the firmware shipped.</p>
+
+<h2 id="kit">Project-ready kit</h2>
+<p>The equipment is prepared and supplied as a coordinated solution. Alongside the switches, each approved kit includes the specified DC supply and optical modules, the mounting hardware or enclosure needed for the installation, and configuration preloaded by Saga to the approved project requirements.</p>
+<ul>
+<li>DC power supply: Mean Well 240-48</li>
+<li>SFP/SFP+ optics: 10 km single-mode modules for the specified links</li>
+<li>Mounting hardware or enclosure: packed together with the kit as part of the delivered solution</li>
+<li>Configuration: prepared and preloaded by Saga against the approved project design</li>
+</ul>
+
+<h2 id="bom">BOM framework</h2>
+<table>
+<thead><tr><th>Role</th><th>Qty</th><th>Specification</th></tr></thead>
+<tbody>
+<tr><td>L3 core switch</td><td>2</td><td>STH-8C48DX-HSI reference; 48 × 25G SFP28 + 8 × 100G QSFP28. Configure required SFP28 ports to 10G and use suitable 10G optics; confirm required gateway redundancy features.</td></tr>
+<tr><td>Industrial access switch</td><td>About 200*</td><td>STI-488XGGPM working profile: 4 × 10G optical ports, 8 PoE ports, L2+ management. Confirm full SKU, PoE standard/budget, ring feature support and power input.</td></tr>
+<tr><td>SFP/SFP+ optics</td><td>Per link end</td><td>10 km single-mode modules, selected by link port rate and counted at each optical link end.</td></tr>
+<tr><td>PoE / power</td><td>Per node</td><td>Use actual endpoint load and project UPS/power design; confirm each switch’s PoE and input-power limits.</td></tr>
+<tr><td>DC power supply</td><td>Per approved kit</td><td>Mean Well 240-48, supplied with the project kit; coordinate upstream site AC/UPS feed with the approved power plan.</td></tr>
+<tr><td>Mounting and configuration</td><td>Per kit</td><td>Required mounting hardware or enclosure is packed with the solution; configuration is prepared and preloaded by Saga to approved project requirements.</td></tr>
+</tbody></table>
+<p style="font-family:var(--mono);font-size:11px;color:#777;">* Access-switch quantity assumes one switch per field node; reconcile it against the approved node schedule.</p>
+
+<h2 id="poc">PoC checklist</h2>
+<p>A sensible proof of concept uses two core switches and four to five access switches wired exactly like the production ring. Test these in order:</p>
+<ul>
+<li>Ring failover: pull a fiber mid-ring and record recovery time over repeated runs</li>
+<li>Core failover: power off the active core and verify gateway takeover under live traffic</li>
+<li>PoE under load: full-power endpoints on every PoE port at once</li>
+<li>Power alarm: remove one power input and observe the alarm</li>
+<li>NMS and API: poll via SNMP and pull data from the customer's system</li>
+<li>Remote review: run the tests live over a video call so decision makers see the results</li>
+</ul>
+
+<div class="callout"><b>Design basis — not a final BOM</b><p>About 200 access nodes are the current sizing basis. Final quantities, ring segmentation, physically diverse routes, PoE capacity, optics/reach and failover targets require project drawings and PoC validation.</p></div>
+</div>
+</article>
+
+<aside>
+<div class="panel"><h4>In this article</h4><a href="#scenario">The scenario</a><a href="#architecture">Reference architecture</a><a href="#decisions">Design decisions</a><a href="#bom">BOM framework</a><a href="#poc">PoC checklist</a></div>
+<div class="cta">Planning a ring or corridor network and want a second opinion on topology or BOM?<a href="mailto:alan@sagatele.com">Get in touch →</a></div>
+<div class="panel"><h4>Related</h4><a href="/insights/poe-budget-planning.html">How much PoE budget do you actually need?</a><a href="/#/capabilities">Access-layer capabilities ↗</a><a href="/#/resources">All resources →</a></div>
+</aside>
+</div></div>
+
+<footer><div class="wrap"><span>© 2026 Saga Telecom · Shenzhen, China</span><a href="https://sagatele.com">sagatele.com</a></div></footer>
+</body>
+</html>

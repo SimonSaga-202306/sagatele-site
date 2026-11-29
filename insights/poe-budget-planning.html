@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom</title>
-<meta name="description" content="PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom engineering insight.">
+<title>PoE Budget Planning: How to Size Switch Power | Saga Telecom</title>
+<meta name="description" content="Understand switch PoE delivery capacity, per-port limits, device demand, cable loss, and headroom before sizing a deployment.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sagatele.com/insights/poe-budget-planning.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PoE Budget Planning: The Calculation Most Network Engineers Get Wrong">
-<meta name="twitter:description" content="PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom engineering insight.">
+<meta name="twitter:title" content="PoE Budget Planning: How to Size Switch Power | Saga Telecom">
+<meta name="twitter:description" content="Understand switch PoE delivery capacity, per-port limits, device demand, cable loss, and headroom before sizing a deployment.">
 <meta name="twitter:image" content="https://sagatele.com/og-image.png">
 <meta name="theme-color" content="#f1efe9">
 <meta property="article:published_time" content="2026-09-01">
-<meta property="article:modified_time" content="2026-09-01">
-<meta property="og:title" content="PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom">
-<meta property="og:description" content="PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom engineering insight.">
+<meta property="article:modified_time" content="2026-10-26">
+<meta property="og:title" content="PoE Budget Planning: How to Size Switch Power | Saga Telecom">
+<meta property="og:description" content="Understand switch PoE delivery capacity, per-port limits, device demand, cable loss, and headroom before sizing a deployment.">
 <meta property="og:url" content="https://sagatele.com/insights/poe-budget-planning.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Saga Telecom">
@@ -32,13 +32,15 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "PoE Budget Planning: The Calculation Most Network Engineers Get Wrong",
-  "description": "PoE Budget Planning: The Calculation Most Network Engineers Get Wrong — Saga Telecom engineering insight.",
+  "headline": "PoE Budget Planning: How to Size Switch Power",
+  "description": "Understand switch PoE delivery capacity, per-port limits, device demand, cable loss, and headroom before sizing a deployment.",
+  "inLanguage": "en",
+  "articleSection": "Technology",
   "author": {"@type": "Organization", "name": "Saga Telecom", "url": "https://sagatele.com"},
   "publisher": {"@type": "Organization", "name": "Saga Telecom", "url": "https://sagatele.com"},
   "mainEntityOfPage": "https://sagatele.com/insights/poe-budget-planning.html",
   "datePublished": "2026-09-01",
-  "dateModified": "2026-09-01",
+  "dateModified": "2026-10-26",
   "image": "https://sagatele.com/og-image.png"
 }
 </script>
@@ -49,7 +51,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sagatele.com"},
     {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://sagatele.com/#/resources"},
-    {"@type": "ListItem", "position": 3, "name": "PoE Budget Planning: The Calculation Most Network Engineers Get Wrong", "item": "https://sagatele.com/insights/poe-budget-planning.html"}
+    {"@type": "ListItem", "position": 3, "name": "PoE Budget Planning: How to Size Switch Power", "item": "https://sagatele.com/insights/poe-budget-planning.html"}
   ]
 }
 </script>
@@ -324,23 +326,23 @@ body{background:var(--paper);}
     <a class="back" href="https://sagatele.com/#/resources">&#8592; All resources</a>
   </div>
   <div class="smeta">September 2026  ·  Technology · sagatele.com</div>
-  <h1 class="stitle">PoE Budget Planning: The Calculation Most Network Engineers Get Wrong</h1>
+  <h1 class="stitle">PoE Budget Planning: How to Size Switch Power</h1>
   <div class="sbody">
-<p style="font-size:14px; color:#555; line-height:1.7; margin-bottom:20px;">PoE switches are sold with a total power budget number: 370W, 520W, 740W. Most deployments treat this number as the limit they&rsquo;re working within. The problem is that the nameplate budget and the power actually available to connected devices are not the same number — and the gap is large enough to cause deployment failures.</p>
-            <p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">Where the power goes</p>
+<p style="font-size:14px; color:#555; line-height:1.7; margin-bottom:20px;">A switch’s nameplate power figure is not necessarily the power available to connected PoE devices. Size a deployment using the manufacturer’s stated PoE delivery budget, the connected devices’ requirements, and the limits of the exact switch model and power-supply configuration.</p>
+            <h2 style="font-size:20px; line-height:1.3; margin:28px 0 10px;">Where the power goes</h2>
             <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">A PoE switch draws power from its power supply and uses it for two things: running the switch itself, and delivering power to connected PDs (powered devices). The switch&rsquo;s own consumption — processors, memory, fans, uplink ports — comes out of the power supply budget before any PoE delivery happens.</p>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">A 370W switch might consume 30–50W for its own operation, leaving 320–340W for PoE delivery. This is not hidden information, but it is frequently not factored into deployment calculations that simply divide the nameplate budget by the number of ports.</p>
-            <p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">Per-port maximums and how they interact</p>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">As an illustration, a 370W power supply does not mean that all 370W is available to powered devices: the switch itself also consumes power. Use the model’s stated PoE delivery budget rather than estimating it from the nameplate unless the manufacturer provides the relevant values.</p>
+            <h2 style="font-size:20px; line-height:1.3; margin:28px 0 10px;">Per-port maximums and how they interact</h2>
             <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">IEEE 802.3af delivers up to 15.4W per port. 802.3at delivers up to 30W. 802.3bt delivers up to 90W. These are the standards, but the actual power delivered to a device — the power at the PD, not at the PSE — is lower after cable loss. A device rated for 25.5W consumption may require 30W from the switch port to actually receive 25.5W after the cable.</p>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">This means sizing based on device consumption ratings rather than port delivery maximums will produce an undersized budget.</p>
-            <p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">The calculation that fails</p>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">The common approach: take the number of cameras (or APs, or VoIP phones), multiply by their rated power consumption, check that it&rsquo;s under the switch budget. This fails because: it uses device consumption rather than port delivery requirements. It doesn&rsquo;t account for switch self-consumption. It assumes all ports will never simultaneously draw maximum power — which is fine for diverse mixed deployments but wrong for uniform high-power deployments. And it doesn&rsquo;t include headroom for power spikes during device startup, which can be 20–30% above steady-state draw.</p>
-            <p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">The calculation that works</p>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">Start with the switch&rsquo;s actual PoE delivery capacity — typically 85–90% of nameplate budget after self-consumption. For each port, use the IEEE maximum for that port&rsquo;s standard, not the device&rsquo;s rated consumption. Sum the per-port maximums for all ports you intend to actively use. Add 20% headroom for startup peaks and future capacity. If the result exceeds the switch&rsquo;s PoE delivery capacity, the switch is undersized for this deployment.</p>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">For a 48-port deployment with 802.3at cameras averaging 15W consumption: the correct sizing assumes 30W per port delivery requirement, 48 ports &times; 30W = 1440W delivery requirement. A 740W switch delivers approximately 650–680W after self-consumption. This deployment needs either two switches or a higher-budget single switch — not a 740W unit.</p>
-            <p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">The budget number to ask for</p>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">For a design that must support each port’s full standard allowance, device consumption alone is not enough to establish the required port capacity. For other deployments, use the device’s documented maximum input and the switch’s per-port and total delivery limits rather than applying one assumption to every port.</p>
+            <h2 style="font-size:20px; line-height:1.3; margin:28px 0 10px;">The calculation that fails</h2>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">A quick total based only on average device draw can miss port-class limits, switch self-consumption, simultaneous demand, cable loss, and startup behavior. Conversely, assigning every port its maximum standard allowance may overstate expected load when devices draw less. Use the device’s maximum power requirement and the switch’s available per-port and total delivery limits, then apply a project-appropriate allowance for startup and growth.</p>
+            <h2 style="font-size:20px; line-height:1.3; margin:28px 0 10px;">The calculation that works</h2>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">Start with the manufacturer’s stated PoE delivery capacity for the exact switch and power-supply configuration. For each connected device, check its maximum demand, the required port standard/class, cable-run conditions, and whether devices can draw their peaks at the same time. Set headroom from documented startup behavior and the project’s growth plan; do not assume a universal percentage.</p>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">For 48 ports operating under 802.3at, 48 × 30W = 1,440W is the maximum simultaneous port allocation if every port must be able to supply the standard’s full allowance. That is a worst-case capacity check, not the expected draw of cameras averaging 15W. Compare the cameras’ documented maximum input, the switch’s actual PoE delivery budget, and the project’s concurrency and headroom assumptions before choosing one or more switches.</p>
+            <h2 style="font-size:20px; line-height:1.3; margin:28px 0 10px;">The budget number to ask for</h2>
             <div style="border-left:3px solid var(--accent); padding-left:20px; margin:20px 0; font-size:16px; font-style:italic; color:var(--ink); line-height:1.6;">When evaluating switches, ask for the PoE delivery budget, not the total power budget.</div>
-            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">These are different numbers, and suppliers who can&rsquo;t distinguish between them are not the right partners for a deployment where PoE reliability matters.</p>
+            <p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">These are different values. Ask the supplier for the exact model’s usable PoE delivery budget and per-port limits, and verify them against the product documentation and deployment load.</p>
             <p style="font-size:14px; color:#444; line-height:1.7;">The calculation is not complicated. The failure mode is treating it as simpler than it is.</p>
   </div>
     <div class="srel" style="margin-top:26px; border-top:1px solid var(--rule-light); padding-top:18px;">

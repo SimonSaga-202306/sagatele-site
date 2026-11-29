@@ -4,361 +4,173 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Planning a Pre-Wired Network Kit for Public-Safety Installations — Saga Telecom</title>
-<meta name="description" content="An application note on preparing a project-ready public-safety network kit with switches, power supplies, modules, and patch leads.">
+<meta name="description" content="A practical reference for pre-wired public-safety network kits, including ring topology, Mean Well 240-48 supply, 10 km optics, included mounting or enclosure, and Saga-preloaded configuration.">
+<meta name="keywords" content="public safety network, pre-wired switch kit, industrial PoE switch, ERPS ring, CCTV network design, DIN-rail switch kit, plug and play installation">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sagatele.com/insights/public-safety-deployment-case.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Planning a Pre-Wired Network Kit for Public-Safety Installations">
-<meta name="twitter:description" content="An application note on preparing a project-ready public-safety network kit with switches, power supplies, modules, and patch leads.">
+<meta name="twitter:description" content="A project-ready public-safety network kit with specified power, optics, mounting, configuration, and deployment checks.">
 <meta name="twitter:image" content="https://sagatele.com/og-image.png">
 <meta name="theme-color" content="#f1efe9">
 <meta property="article:published_time" content="2026-09-01">
-<meta property="article:modified_time" content="2026-10-25">
+<meta property="article:modified_time" content="2026-10-26">
 <meta property="og:title" content="Planning a Pre-Wired Network Kit for Public-Safety Installations — Saga Telecom">
-<meta property="og:description" content="An application note on preparing a project-ready public-safety network kit with switches, power supplies, modules, and patch leads.">
+<meta property="og:description" content="A project-ready public-safety network kit with specified power, optics, mounting, configuration, and deployment checks.">
 <meta property="og:url" content="https://sagatele.com/insights/public-safety-deployment-case.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Saga Telecom">
 <meta property="og:image" content="https://sagatele.com/og-image.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Planning a Pre-Wired Network Kit for Public-Safety Installations","description":"A project-ready public-safety network kit with specified power, optics, mounting, configuration, and deployment checks.","author":{"@type":"Organization","name":"Saga Telecom","url":"https://sagatele.com"},"publisher":{"@type":"Organization","name":"Saga Telecom","url":"https://sagatele.com"},"mainEntityOfPage":"https://sagatele.com/insights/public-safety-deployment-case.html","datePublished":"2026-09-01","dateModified":"2026-10-26","image":"https://sagatele.com/og-image.png","url":"https://sagatele.com/insights/public-safety-deployment-case.html"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sagatele.com/"},{"@type":"ListItem","position":2,"name":"Resources","item":"https://sagatele.com/#/resources"},{"@type":"ListItem","position":3,"name":"Planning a Pre-Wired Network Kit for Public-Safety Installations","item":"https://sagatele.com/insights/public-safety-deployment-case.html"}]}
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SVPY2G7HWN"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SVPY2G7HWN');
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SVPY2G7HWN');
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Planning a Pre-Wired Network Kit for Public-Safety Installations",
-  "description": "An application note on preparing a project-ready public-safety network kit with switches, power supplies, modules, and patch leads.",
-  "author": {"@type": "Organization", "name": "Saga Telecom", "url": "https://sagatele.com"},
-  "publisher": {"@type": "Organization", "name": "Saga Telecom", "url": "https://sagatele.com"},
-  "mainEntityOfPage": "https://sagatele.com/insights/public-safety-deployment-case.html",
-  "datePublished": "2026-09-01",
-  "dateModified": "2026-10-25",
-  "image": "https://sagatele.com/og-image.png"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sagatele.com"},
-    {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://sagatele.com/#/resources"},
-    {"@type": "ListItem", "position": 3, "name": "Planning a Pre-Wired Network Kit for Public-Safety Installations", "item": "https://sagatele.com/insights/public-safety-deployment-case.html"}
-  ]
-}
-</script>
-
 <style>
-  :root{
-    --ink:#1a1a18;
-    --paper:#f1efe9;
-    --paper-deep:#e8e4da;
-    --rule:#1a1a18;
-    --rule-light:#b9b3a4;
-    --accent:#8a2e1f;
-    --accent-dim:#b5573f;
-    --green-ok:#2f4d2a;
-    --mono:"Courier New", Courier, monospace;
-    --serif:"Times New Roman", Times, serif;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:var(--serif);
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.5;
-    font-size:17px;
-  }
-  a{color:inherit;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
-
-  /* PAGE SWITCHING */
-  .page{display:none;}
-  .page.active{display:block; animation:pageIn .22s ease both;}
-  @keyframes pageIn{from{opacity:0; transform:translateY(6px);}to{opacity:1; transform:translateY(0);}}
-
-  /* ============ TOP STRIP ============ */
-  .topstrip{
-    background:var(--ink); color:var(--paper);
-    font-family:var(--mono); font-size:12px; letter-spacing:0.06em;
-    padding:6px 0;
-  }
-  .topstrip .wrap{display:flex; justify-content:space-between; align-items:center;}
-  .topstrip span{opacity:0.75;}
-
-  /* ============ HEADER ============ */
-  header{
-    border-bottom:3px double var(--rule);
-    background:var(--paper);
-    position:sticky; top:0; z-index:50;
-  }
-  .headbar{display:flex; justify-content:space-between; align-items:flex-end; padding:22px 0 14px;}
-  .brandmark{display:flex; align-items:center; gap:14px; cursor:pointer; text-decoration:none; background:none; border:none; padding:0;}
-  .brandmark .mark{
-    width:40px; height:40px; border:2px solid var(--ink);
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-weight:bold; font-size:15px; flex-shrink:0;
-  }
-  .brandmark h1{font-size:26px; font-weight:700; letter-spacing:0.01em; font-family:"Times New Roman", Times, serif;}
-  .brandmark .tagline{
-    font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
-    color:#555; text-transform:uppercase; margin-top:2px;
-  }
-  nav ul{list-style:none; display:flex; gap:28px; font-size:14px; font-family:var(--mono); letter-spacing:0.03em;}
-  nav button.navlink{
-    background:none; border:none; cursor:pointer;
-    font-family:var(--mono); font-size:14px; letter-spacing:0.03em; color:var(--ink);
-    border-bottom:1px solid transparent; padding-bottom:3px;
-    transition:border-color .15s;
-  }
-  nav button.navlink:hover, nav button.navlink:focus-visible{border-color:var(--accent); outline:none;}
-  nav button.navlink.current{border-color:var(--ink);}
-
-  /* ============ BREADCRUMB ============ */
-  .breadcrumb{
-    font-family:var(--mono); font-size:12px; color:#666;
-    padding:14px 0; border-bottom:1px solid var(--rule-light);
-  }
-  .breadcrumb button{
-    background:none; border:none; cursor:pointer; padding:0;
-    font-family:var(--mono); font-size:12px; color:var(--accent);
-  }
-  .breadcrumb button:hover{text-decoration:underline;}
-
-  /* ============ HERO ============ */
-  .hero{border-bottom:1px solid var(--rule); padding:72px 0 64px; position:relative;}
-  .hero-grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:64px; align-items:center;}
-  .hero-eyebrow{
-    font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
-    color:var(--accent); margin-bottom:20px; display:flex; align-items:center; gap:10px;
-  }
-  .hero-eyebrow::before{content:""; width:26px; height:1px; background:var(--accent); display:inline-block;}
-  .hero h2{font-size:52px; line-height:1.06; font-weight:700; letter-spacing:-0.01em; margin-bottom:26px;}
-  .hero h2 em{font-style:italic; color:var(--accent);}
-  .hero p.lede{font-size:18px; line-height:1.65; color:#3a3a36; max-width:58ch; margin-bottom:32px;}
-  .hero-cta{display:flex; gap:16px; flex-wrap:wrap;}
-  .btn{
-    font-family:var(--mono); font-size:13px; letter-spacing:0.04em; text-decoration:none;
-    padding:13px 24px; display:inline-block; border:1.5px solid var(--ink);
-    transition:background .15s, color .15s; cursor:pointer; background:none; color:var(--ink);
-  }
-  .btn-solid{background:var(--ink); color:var(--paper);}
-  .btn-solid:hover{background:var(--accent); border-color:var(--accent); color:var(--paper);}
-  .btn-outline:hover{background:var(--ink); color:var(--paper);}
-
-  /* ============ IDENTITY PANEL ============ */
-  .identity-panel{border:1.5px solid var(--ink); background:var(--paper-deep); padding:30px 26px;}
-  .identity-panel .panel-label{
-    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
-    color:#555; border-bottom:1px solid var(--rule-light); padding-bottom:10px; margin-bottom:18px;
-  }
-  .id-line{padding:10px 0; border-bottom:1px dotted var(--rule-light); font-size:14px; line-height:1.5;}
-  .id-line:last-child{border-bottom:none;}
-  .id-line .id-key{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.07em; color:#888; display:block; margin-bottom:3px;}
-  .id-line .id-val{font-weight:700;}
-
-  /* ============ SECTION ============ */
-  .section{padding:64px 0; border-bottom:1px solid var(--rule);}
-  .section.tight{padding:48px 0;}
-  .section.no-border{border-bottom:none;}
-  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; gap:24px; flex-wrap:wrap;}
-  .section-tag{font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:8px;}
-  .section-head h3{font-size:32px; font-weight:700; letter-spacing:-0.01em;}
-  .section-head .section-note{font-size:14px; color:#555; max-width:40ch; text-align:right;}
-  .lead-text{font-size:17px; color:#3a3a36; max-width:72ch; line-height:1.65; margin-bottom:8px;}
-
-  /* ============ THREE PILLARS ============ */
-  .pillars-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border:1.5px solid var(--ink);}
-  .pillar{padding:36px 30px; position:relative;}
-  .pillar + .pillar{border-left:1.5px solid var(--ink);}
-  .pillar-num{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;}
-  .pillar h4{font-size:22px; font-weight:700; margin-bottom:12px; line-height:1.2;}
-  .pillar p{font-size:14px; color:#444; line-height:1.6;}
-  .pillar-rule{width:32px; height:2px; background:var(--accent); margin-bottom:16px;}
-
-  /* ============ NARRATIVE ============ */
-  .narrative{max-width:72ch;}
-  .narrative p{font-size:17px; color:#3a3a36; line-height:1.75; margin-bottom:20px;}
-  .narrative p:last-child{margin-bottom:0;}
-  .pull-quote{
-    border-left:3px solid var(--accent); padding-left:24px; margin:36px 0;
-    font-size:20px; line-height:1.5; color:var(--ink); font-style:italic; max-width:60ch;
-  }
-
-  /* ============ CLIENT TYPES ============ */
-  .clients-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:0; border:1.5px solid var(--ink);}
-  .client-card{padding:28px 28px; border-bottom:1px solid var(--rule-light); border-right:1px solid var(--rule-light);}
-  .client-card:nth-child(2n){border-right:none;}
-  .client-card:nth-last-child(-n+2){border-bottom:none;}
-  .client-card .ct-priority{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:10px;}
-  .client-card h5{font-size:18px; font-weight:700; margin-bottom:10px;}
-  .client-card p{font-size:13.8px; color:#444; line-height:1.6;}
-
-  /* ============ KEYWORD GRID ============ */
-  .keyword-wrap{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
-  .kw{
-    font-family:var(--mono); font-size:12px; letter-spacing:0.06em;
-    border:1px solid var(--rule-light); padding:7px 14px; color:#555;
-  }
-
-  /* ============ WHAT WE DON'T DO ============ */
-  .boundary-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
-  .boundary-col h5{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#888; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--rule-light);}
-  .dash-list{list-style:none;}
-  .dash-list li{font-size:15px; padding:7px 0 7px 22px; position:relative; border-bottom:1px dotted var(--rule-light);}
-  .dash-list li:last-child{border-bottom:none;}
-  .dash-list li::before{content:"—"; position:absolute; left:0; top:7px; color:var(--accent); font-weight:bold;}
-  .dash-list.dim li::before{color:#999;}
-  .dash-list.dim li{color:#888;}
-
-  /* ============ CHIPSET BLOCK ============ */
-  .chipset-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1.5px solid var(--ink); margin-top:32px; align-items:stretch;}
-  .chipset-card{padding:30px 28px; display:flex; flex-direction:column;}
-  .chipset-card + .chipset-card{border-left:1.5px solid var(--ink);}
-  .chipset-card .cc-badge{font-family:var(--mono); font-size:11px; color:#555; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:8px;}
-  .chipset-card h4{font-size:20px; font-weight:700; margin-bottom:8px;}
-  .chipset-card .cc-sub{font-size:14px; color:#666; font-style:italic; margin-bottom:18px;}
-  .chipset-card ul{list-style:none; flex:1;}
-  .chipset-card li{font-size:14px; padding:8px 0 8px 18px; position:relative; border-bottom:1px dotted var(--rule-light); color:#444; min-height:40px; display:flex; align-items:center;}
-  .chipset-card li:last-child{border-bottom:none;}
-  .chipset-card li::before{content:"—"; position:absolute; left:0; top:50%; transform:translateY(-50%); color:var(--accent);}
-  .chipset-card.secondary{background:#e9e6df;}
-  .chipset-card.secondary li::before{color:var(--accent);}
-
-  /* ============ CONTACT PAGE ============ */
-  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start;}
-  .spec-line{display:flex; justify-content:space-between; font-size:14px; padding:9px 0; border-bottom:1px dotted var(--rule-light); gap:12px;}
-  .spec-line:last-child{border-bottom:none;}
-  .spec-line dt{color:#555;}
-  .spec-line dd{font-family:var(--mono); font-weight:bold; text-align:right;}
-  .contact-panel{border:1.5px solid var(--ink); background:var(--paper-deep); padding:28px 26px;}
-  .contact-panel .panel-label{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#555; border-bottom:1px solid var(--rule-light); padding-bottom:10px; margin-bottom:16px;}
-
-  /* ============ FOOTER ============ */
-  footer{background:var(--ink); color:var(--paper); padding:48px 0 28px;}
-  .footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:36px; margin-bottom:36px;}
-  footer h6{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:#a89c8a; margin-bottom:14px;}
-  footer ul{list-style:none; font-size:13.5px;}
-  footer li{padding:5px 0; opacity:0.85;}
-  footer button{background:none; border:none; cursor:pointer; padding:0; color:inherit; font-family:var(--serif); font-size:13.5px; text-align:left;}
-  footer button:hover{text-decoration:underline;}
-  .footer-brand p{font-size:14px; color:#cfc8ba; line-height:1.9; white-space:nowrap;}
-  .footer-bottom{
-    border-top:1px solid #444038; padding-top:18px; display:flex; justify-content:space-between;
-    font-family:var(--mono); font-size:11.5px; color:#a89c8a; flex-wrap:wrap; gap:10px;
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width:880px){
-    .hero-grid{grid-template-columns:1fr;}
-    .hero h2{font-size:36px;}
-    .pillars-grid{grid-template-columns:1fr;}
-    .pillar + .pillar{border-left:none; border-top:1.5px solid var(--ink);}
-    .clients-grid{grid-template-columns:1fr;}
-    .client-card{border-right:none !important;}
-    .client-card:nth-last-child(-n+2){border-bottom:1px solid var(--rule-light);}
-    .client-card:last-child{border-bottom:none;}
-    .chipset-grid{grid-template-columns:1fr;}
-    .chipset-card + .chipset-card{border-left:none; border-top:1.5px solid var(--ink);}
-    .boundary-grid{grid-template-columns:1fr;}
-    .footer-grid{grid-template-columns:1fr 1fr;}
-    .headbar{flex-direction:column; align-items:flex-start; gap:12px; padding-bottom:16px;}
-    nav ul{flex-wrap:wrap; gap:10px 18px;}
-    .contact-grid{grid-template-columns:1fr;}
-  }
-  @media (max-width:540px){
-    .footer-grid{grid-template-columns:1fr;}
-    .wrap{padding:0 20px;}
-    .hero{padding:48px 0 40px;}
-  }
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} .page.active{animation:none;}}
-
-  /* ============ WHATSAPP FLOAT ============ */
-  .wa-float{
-    position:fixed; bottom:28px; right:28px; z-index:999;
-    width:56px; height:56px; border-radius:50%;
-    background:#25D366; box-shadow:0 4px 16px rgba(0,0,0,0.22);
-    display:flex; align-items:center; justify-content:center;
-    text-decoration:none; transition:transform .2s, box-shadow .2s;
-  }
-  .wa-float:hover{transform:scale(1.08); box-shadow:0 6px 22px rgba(0,0,0,0.28);}
-  .wa-float svg{width:30px; height:30px; fill:#fff;}
-  .wa-tooltip{
-    position:fixed; bottom:36px; right:92px; z-index:998;
-    background:var(--ink); color:var(--paper);
-    font-family:var(--mono); font-size:12px; letter-spacing:0.04em;
-    padding:7px 14px; white-space:nowrap; opacity:0; pointer-events:none;
-    transition:opacity .2s;
-  }
-  .wa-float:hover + .wa-tooltip{opacity:1;}
-  @media(max-width:540px){.wa-float{bottom:18px; right:18px;} .wa-tooltip{display:none;}}
-
-body{background:var(--paper);}
-.spage{max-width:840px; margin:0 auto; padding:28px 24px 60px;}
-.stopbar{border-bottom:3px double var(--ink); padding:12px 0 10px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center;}
-.sbrand{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit;}
-.smark{width:30px;height:30px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:bold;font-size:11px;}
-.sname{font-family:var(--serif); font-weight:700; font-size:18px;}
-.sname span{font-family:var(--mono); font-size:9px; color:#777; display:block; letter-spacing:.08em;}
-.back{font-family:var(--mono); font-size:11px; color:var(--accent); text-decoration:none; border:1px solid var(--rule-light); padding:6px 10px;}
-.back:hover{background:var(--paper-deep);}
-.smeta{font-family:var(--mono); font-size:11px; color:#999; margin-bottom:10px;}
-.stitle{font-size:30px; line-height:1.15; margin-bottom:22px; max-width:36ch;}
-.sbody{border:1.5px solid var(--ink); padding:30px 30px 34px; background:var(--paper);}
-.sfoot{margin-top:26px; border-top:1px solid var(--rule-light); padding-top:14px; font-family:var(--mono); font-size:11px; color:#888; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-.sfoot a{color:var(--accent); text-decoration:none;}
+:root{--ink:#1a1a18;--paper:#f1efe9;--deep:#e8e4da;--rl:#b9b3a4;--ac:#8a2e1f;--mono:"Courier New",Courier,monospace;--serif:"Times New Roman",Times,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.site-header{border-bottom:3px double var(--ink);padding:18px 0}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px}
+.mark{width:34px;height:34px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px}
+nav{font-family:var(--mono);font-size:12px;display:flex;gap:24px}nav a{color:var(--ink)}
+.breadcrumb{font-family:var(--mono);font-size:12px;color:#666;padding:16px 0;border-bottom:1px solid var(--rl)}
+.article-wrap{display:grid;grid-template-columns:1fr 300px;gap:72px;padding:56px 0 80px;align-items:start}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.01em;margin-bottom:20px;max-width:22ch}
+.lede{font-size:19px;line-height:1.65;color:#3a3a36;max-width:60ch;margin-bottom:24px}
+.meta{font-family:var(--mono);font-size:12px;color:#888;padding:16px 0;border-top:1px solid var(--rl);border-bottom:1px solid var(--rl);display:flex;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.body h2{font-size:24px;margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rl)}
+.body p{line-height:1.8;color:#2a2a26;margin-bottom:20px;max-width:68ch}
+.body ul{list-style:none;margin:14px 0 20px;max-width:66ch}
+.body li{font-size:16px;line-height:1.7;padding:8px 0 8px 24px;position:relative;border-bottom:1px dotted var(--rl)}
+.body li:last-child{border-bottom:none}.body li:before{content:"—";position:absolute;left:0;color:var(--ac)}
+.callout{border:1.5px solid var(--ink);background:var(--deep);padding:22px 26px;margin:30px 0;max-width:66ch}
+.callout b{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);margin-bottom:8px}
+.callout p{font-size:15px;margin:0}
+.diagram{border:1.5px solid var(--ink);background:#faf8f4;padding:16px;margin:28px 0;overflow-x:auto}
+.diagram svg{width:100%;min-width:520px;height:auto;color:var(--ink)}
+.diagram figcaption{font-family:var(--mono);font-size:12px;color:#666;margin-top:8px}
+table{width:100%;border-collapse:collapse;border:1.5px solid var(--ink);margin:26px 0;font-size:14px}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:11px 14px;text-align:left}
+td{padding:11px 14px;border-bottom:1px solid var(--rl);border-right:1px solid var(--rl);vertical-align:top;color:#333}
+td:last-child{border-right:none}tr:last-child td{border-bottom:none}tr:nth-child(even) td{background:var(--deep)}
+.confirm{background:#ffe97a;font-family:var(--mono);font-size:12px;padding:0 4px}
+aside{position:sticky;top:24px}
+.panel{border:1.5px solid var(--ink);background:var(--deep);padding:22px;margin-bottom:24px}
+.panel h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#555;border-bottom:1px solid var(--rl);padding-bottom:10px;margin-bottom:12px}
+.panel a{display:block;font-size:13px;line-height:1.5;color:var(--ink);padding:8px 0;border-bottom:1px dotted var(--rl)}.panel a:last-child{border-bottom:none}
+.cta{background:var(--ink);color:#ccc;padding:22px;margin-bottom:24px;font-size:14px}
+.cta a{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--paper);border:1px solid var(--paper);padding:10px;text-align:center}
+footer{border-top:3px double var(--ink);padding:36px 0;font-family:var(--mono);font-size:12px;color:#666}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.article-wrap{grid-template-columns:1fr;gap:40px}aside{position:static}h1{font-size:28px}.lede{font-size:17px}nav{display:none}}
 </style>
 </head>
 <body>
-<div class="spage">
-  <div class="stopbar">
-    <a class="sbrand" href="https://sagatele.com/"><div class="smark">ST</div><div class="sname">Saga Telecom<span>Engineering &amp; Supply-Chain-First</span></div></a>
-    <a class="back" href="https://sagatele.com/#/resources">&#8592; All resources</a>
-  </div>
-  <div class="smeta">September 2026  ·  Application Note — Public Safety · sagatele.com</div>
-  <h1 class="stitle">Planning a Pre-Wired Network Kit for Public-Safety Installations</h1>
-  <div class="sbody">
-<p style="font-size:14px; color:#555; line-height:1.7; margin-bottom:20px;">A public-safety project discussion identified a practical delivery requirement: package the network device, power supply, modules, and patch leads together. The device and power connections were to be prepared before delivery so field installers could bring the equipment online with minimal on-site handling.</p>
-<p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">What the requirement called for</p>
-<ul style="padding-left:20px; font-size:14px; color:#444; line-height:1.7; margin-bottom:20px;">
-  <li>Network equipment, power supply, modules, and patch leads packed as one coordinated kit.</li>
-  <li>Device and power connections prepared for plug-and-play installation.</li>
-  <li>Kit contents matched to the project’s confirmed equipment list and topology.</li>
+<header class="site-header"><div class="wrap">
+<a href="https://sagatele.com" class="brand"><div class="mark">ST</div>Saga Telecom</a>
+<nav><a href="https://sagatele.com/#/about">About</a><a href="https://sagatele.com/#/capabilities">Capabilities</a><a href="https://sagatele.com/#/resources">Resources</a><a href="https://sagatele.com/#/contact">Contact</a></nav>
+</div></header>
+<div class="wrap"><div class="breadcrumb"><a href="https://sagatele.com">Home</a> / <a href="https://sagatele.com/#/resources">Resources</a> / Public-Safety Network Kit</div></div>
+
+<div class="wrap"><div class="article-wrap">
+<article>
+<div class="tag">Application Note · Public Safety · Pre-Wired Kits</div>
+<h1>Planning a Pre-Wired Network Kit for Public-Safety Installations</h1>
+<p class="lede">Field time is the expensive part of a public-safety rollout. A pre-wired kit moves part of the wiring work from the roadside to the workshop, so installers mostly mount, connect fiber and power up.</p>
+<div class="meta"><span>By Saga Telecom</span><span>September 2026</span><span>Audience: SIs · Integrators · Project Buyers</span></div>
+
+<div class="body">
+<h2 id="requirement">The requirement</h2>
+<p>A public-safety project discussion surfaced a practical delivery requirement: supply the network device, Mean Well 240-48 DC power supply, optical modules, patch leads, mounting hardware or enclosure, and project configuration as one coordinated kit. Saga prepares the device and power connections and preloads configuration against the approved project requirements before delivery, reducing on-site handling while retaining required site commissioning and verification.</p>
+<ul>
+<li>Switch, power supply, modules and patch leads packed as one kit per node</li>
+<li>Device and power connections prepared for plug-and-play installation</li>
+<li>Kit contents matched to the project's confirmed equipment list and topology</li>
 </ul>
-<p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">Why this approach can help</p>
-<p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">A coordinated kit can reduce separate handoffs and on-site wiring steps. Any time savings, site counts, camera counts, delivery periods, and network recovery results must be verified for the specific project; this note makes no measured-outcome claim.</p>
-<p style="font-size:14px; color:#666; font-weight:700; margin-bottom:8px;">Planning checks</p>
-<p style="font-size:14px; color:#444; line-height:1.7; margin-bottom:16px;">Confirm port count, PoE budget, uplink type, power input, environment, and exact models against the approved project design before packing. For ring deployments, confirm managed-switch and ERPS requirements against the selected model and firmware.</p>
-<p style="font-size:13px; color:#666; line-height:1.7;">This application note describes a delivery requirement, not a report of verified deployment scale, exact project models, or measured results.</p>
-  </div>
-    <div class="srel" style="margin-top:26px; border-top:1px solid var(--rule-light); padding-top:18px;">
-    <div style="font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#777; margin-bottom:10px;">Related reading</div>
-    <ul style="padding-left:20px; font-size:14px; line-height:1.7; margin-bottom:12px;">
-              <li><a href="https://sagatele.com/insights/poe-budget-planning.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);">PoE Budget Planning: The Calculation Most Network Engineers Get Wrong</a></li>
-              <li><a href="https://sagatele.com/insights/industrial-vs-commercial-switch-selection.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);">When to Choose Industrial vs. Commercial Ethernet Switches — A Deployment Decision Framework</a></li>
-    </ul>
-    <div style="font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#777; margin-bottom:10px;">Related current products</div>
-    <p style="font-size:13px; color:#666; line-height:1.6; margin-bottom:8px;">Examples from the current portfolio only; these are not asserted to be the exact models for the project discussed above.</p>
-    <ul style="padding-left:20px; font-size:14px; line-height:1.7;">
-              <li><a href="https://sagatele.com/products/sti-488xggpm2b-2bt.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);">STI-488XGGPM2B-2BT — managed 8-port industrial switch with ERPS</a></li>
-              <li><a href="https://sagatele.com/products/stc-424xggpm-280w.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);">STC-424XGGPM-280W</a></li>
-    </ul>
-  </div>
-<div class="sfoot">
-    <span>Part of the <a href="https://sagatele.com/#/resources">Saga Telecom Resource Library</a> — engineering perspectives on procurement, deployment &amp; supply chain.</span>
-    <span><a href="https://sagatele.com/#/capabilities" style="color:var(--accent); text-decoration:none;">Capabilities &#8599;</a> &nbsp;&middot;&nbsp; <a href="mailto:alan@sagatele.com" onclick="sagaTrack('contact_email');">alan@sagatele.com</a></span>
-  </div>
+
+<h2 id="topology">Reference topology</h2>
+<figure class="diagram">
+<svg viewBox="0 0 640 240" role="img" aria-label="Control room switch connected to a ring of four field node switches, each with cameras">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<polyline points="250,32 110,32 110,110" stroke="#8a2e1f"/><polyline points="390,32 530,32 530,110" stroke="#8a2e1f"/>
+<line x1="150" y1="125" x2="210" y2="125" stroke="#8a2e1f"/><line x1="290" y1="125" x2="350" y2="125" stroke="#8a2e1f"/><line x1="430" y1="125" x2="490" y2="125" stroke="#8a2e1f"/>
+<line x1="90" y1="140" x2="90" y2="190"/><line x1="130" y1="140" x2="130" y2="190"/><line x1="230" y1="140" x2="230" y2="190"/><line x1="270" y1="140" x2="270" y2="190"/>
+<line x1="370" y1="140" x2="370" y2="190"/><line x1="410" y1="140" x2="410" y2="190"/><line x1="510" y1="140" x2="510" y2="190"/><line x1="550" y1="140" x2="550" y2="190"/>
+</g>
+<g fill="#f1efe9" stroke="currentColor" stroke-width="2">
+<rect x="250" y="10" width="140" height="44"/>
+<rect x="70" y="110" width="80" height="30"/><rect x="210" y="110" width="80" height="30"/><rect x="350" y="110" width="80" height="30"/><rect x="490" y="110" width="80" height="30"/>
+<circle cx="90" cy="199" r="9"/><circle cx="130" cy="199" r="9"/><circle cx="230" cy="199" r="9"/><circle cx="270" cy="199" r="9"/><circle cx="370" cy="199" r="9"/><circle cx="410" cy="199" r="9"/><circle cx="510" cy="199" r="9"/><circle cx="550" cy="199" r="9"/>
+</g>
+<g font-family="Courier New,monospace" font-size="12" fill="currentColor" text-anchor="middle">
+<text x="320" y="29">Control room</text><text x="320" y="45">L3 aggregation</text>
+<text x="110" y="129">Node 1</text><text x="250" y="129">Node 2</text><text x="390" y="129">Node 3</text><text x="530" y="129">Node 4</text>
+<text x="320" y="80" fill="#8a2e1f">ERPS ring (G.8032), both ends land on the control room</text>
+<text x="320" y="232">PoE cameras and other endpoints on each node</text>
+</g></svg>
+<figcaption>Illustrative reference topology. Ring size, node count and endpoint count depend on the approved project design.</figcaption>
+</figure>
+<p>Each field node is an industrial managed switch. In the reference ring, both ends land on the control-room switch. Correctly configured ERPS can reconverge around a single ring-link failure, subject to the selected equipment, firmware, and topology. A failed node can still interrupt endpoints connected to that node; downstream transit behavior depends on the physical path and any supported bypass capability, so test the actual failure cases in a PoC. Cameras and other PoE endpoints connect to the node switches.</p>
+
+<h2 id="kit">What goes into a node kit</h2>
+<table>
+<thead><tr><th>Item</th><th>Role in the kit</th></tr></thead>
+<tbody>
+<tr><td>Industrial managed switch</td><td>DIN-rail, PoE-capable, ERPS-capable; one per node</td></tr>
+<tr><td>DC power supply</td><td>Mean Well 240-48, supplied with each approved kit. Validate actual supply capacity, derating, switch input limits, and the combined switch-plus-PoE load; do not assume every PoE port can operate at maximum load simultaneously.</td></tr>
+<tr><td>SFP / SFP+ modules</td><td>10 km single-mode modules supplied for the specified ring links; match the SFP/SFP+ form factor and link rate to each port. Confirm measured route length and optical link budget are within the module specification.</td></tr>
+<tr><td>Patch leads</td><td>Fiber leads for ring ports, power leads between supply and switch</td></tr>
+<tr><td>Labels and port map</td><td>Ring A / Ring B ports and endpoint ports marked, so installers need not read a manual on site</td></tr>
+<tr><td>Mounting hardware or enclosure</td><td>Required mounting hardware or the project-selected enclosure is packed with the kit as part of the delivered solution; select it for the approved installation and environmental requirements.</td></tr>
+</tbody></table>
+
+<h2 id="split">Workshop work versus site work</h2>
+<p>The point of the kit is to change where the work happens:</p>
+<ul>
+<li><strong>In the workshop:</strong> mount the switch and power supply, wire the DC connection, seat the modules, fit the patch leads, label ports, and check the kit against the equipment list</li>
+<li><strong>On site:</strong> mount the kit, connect the incoming power feed, connect ring fiber and camera cables, then power up and verify</li>
+</ul>
+<p>A coordinated kit can reduce separate handoffs and on-site wiring steps. Any time savings, site counts, camera counts, delivery periods and network recovery results must be verified for the specific project; this note makes no measured-outcome claim.</p>
+
+<h2 id="checks">Planning checks before packing</h2>
+<ul>
+<li>Port count, PoE budget, uplink type, power input, environment and exact models, all confirmed against the approved project design (see the <a href="https://sagatele.com/insights/poe-budget-planning.html">PoE budget guide</a> for the calculation)</li>
+<li>For ring deployments, managed-switch and ERPS requirements confirmed against the selected model and firmware</li>
+<li>Fiber bypass: decide from the topology and failure requirements. A supported bypass may preserve optical transit through some unpowered switches, but it does not keep that switch or its attached endpoints online; verify the behavior in the PoC.</li>
+<li>Environment: temperature range, cabinet airflow and outdoor exposure decide industrial versus commercial hardware (see the <a href="https://sagatele.com/insights/industrial-vs-commercial-switch-selection.html">selection framework</a>)</li>
+<li>Spares and labeling convention agreed with the installer before the kits are built</li>
+<li>Saga prepares and preloads configuration for each kit against the approved project requirements; confirm the final topology, port map, addressing, VLANs, and management settings before build. Site commissioning and end-to-end acceptance testing remain part of deployment.</li>
+</ul>
+
+<h2 id="platforms">Example platforms from the current portfolio</h2>
+<p>These are examples only, not asserted to be the exact models for any specific project.</p>
+<ul>
+<li><a href="https://sagatele.com/products/sti-488xggpm2b-2bt.html">STI-488XGGPM2B-2BT</a>: 8-port industrial L2+ managed PoE++ switch with hardware fiber bypass, 10G SFP+ uplinks, ERPS G.8032, DIN-rail mount, -40°C to +75°C</li>
+<li><a href="https://sagatele.com/products/stc-424xggpm-280w.html">STC-424XGGPM-280W</a>: commercial-grade option for indoor cabinets</li>
+</ul>
+
+<div class="callout"><b>Scope of this note</b><p>This application note describes a delivery requirement and a reference design. It is not a report of verified deployment scale, exact project models or measured results.</p></div>
 </div>
-<script>
-function sagaTrack(name, params){ if(typeof gtag === 'function'){ try{ gtag('event', name, params || {}); }catch(e){} } }
-</script>
+</article>
+
+<aside>
+<div class="panel"><h4>In this article</h4><a href="#requirement">The requirement</a><a href="#topology">Reference topology</a><a href="#kit">Node kit contents</a><a href="#split">Workshop vs site</a><a href="#checks">Planning checks</a><a href="#platforms">Example platforms</a></div>
+<div class="cta">Planning a kit for a public-safety project? Send the topology and equipment list for a scoped assessment.<a href="mailto:alan@sagatele.com">Get in touch →</a></div>
+<div class="panel"><h4>Related reading</h4><a href="https://sagatele.com/insights/poe-budget-planning.html">PoE Budget Planning</a><a href="https://sagatele.com/insights/industrial-vs-commercial-switch-selection.html">Industrial vs. Commercial Switch Selection</a><a href="https://sagatele.com/insights/dual-ring-network-tunnel-metro-infrastructure.html">Dual-ring network design for tunnel and metro infrastructure</a></div>
+</aside>
+</div></div>
+
+<footer><div class="wrap"><span>© 2026 Saga Telecom · Shenzhen, China</span><a href="https://sagatele.com">sagatele.com</a></div></footer>
 </body>
 </html>
