@@ -111,13 +111,22 @@
   .desc{font-size:17px; color:#444; line-height:1.65; margin-bottom:24px; max-width:56ch;}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px;}
   .section-title{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#777; margin:8px 0 12px;}
+  .related-product-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:32px;}
+  .related-product-grid>div{min-width:0;}
+  .related-product-grid>div>a{display:block; height:100%;}
+  @media(max-width:900px){.related-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:560px){.related-product-grid{grid-template-columns:1fr;}}
   .detail-list{padding-left:20px; margin-bottom:32px;}
   .detail-list li{font-size:15px; color:#444; line-height:1.7; margin-bottom:8px;}
   .cta-box{border:1.5px solid var(--ink); padding:24px 26px; background:var(--paper); margin-bottom:48px;}
   .cta-box h3{font-size:18px; margin-bottom:8px;}
   .cta-box p{font-size:14px; color:#555; line-height:1.65; margin-bottom:16px;}
-  .btn{display:inline-block; font-family:var(--mono); font-size:13px; background:var(--ink); color:var(--paper); padding:12px 20px; text-decoration:none; border:1.5px solid var(--ink);}
+  .cta-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
+  .btn.btn-secondary{background:var(--paper); color:var(--ink);}
+  .btn:focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; font-family:var(--mono); font-size:13px; background:var(--ink); color:var(--paper); padding:12px 20px; text-decoration:none; border:1.5px solid var(--ink);}
   .btn:hover{background:var(--accent);}
+  .btn.btn-secondary:hover{background:var(--paper-deep);}
   footer{border-top:3px double var(--rule); padding:36px 0 26px; margin-top:40px;}
   footer .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px;}
   footer h6{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;}
@@ -125,6 +134,27 @@
   footer ul{list-style:none;}
   footer a{text-decoration:none;}
   .footer-bottom{margin-top:28px; font-family:var(--mono); font-size:11px; color:#777; border-top:1px solid var(--rule-light); padding-top:14px;}
+  /* Shared responsive product/inquiry layout */
+  @media(max-width:900px){
+    .product-grid{grid-template-columns:minmax(0,1fr); gap:28px;}
+    .product-image{width:min(100%,520px);}
+    footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    nav.mainnav{flex-wrap:wrap; gap:12px 22px;}
+  }
+  @media(max-width:560px){
+    .wrap{padding-left:18px; padding-right:18px;}
+    nav.mainnav{gap:10px 16px; padding-bottom:12px;}
+    nav.mainnav a{font-size:13px;}
+    .product-hero{padding-top:30px;}
+    .product-grid{gap:22px; padding-bottom:28px;}
+    .product-image{aspect-ratio:4/3;}
+    h2.headline{font-size:29px; overflow-wrap:anywhere;}
+    .cta-box{padding:20px 18px;}
+    .cta-actions{flex-direction:column; align-items:stretch;}
+    .cta-actions .btn{width:100%; text-align:center;}
+    footer .footer-grid{grid-template-columns:minmax(0,1fr);}
+  }
+
 </style>
 </head>
 <body>
@@ -188,19 +218,22 @@
       </div>
     </section>
 
-    <section>
+    <section class="product-inquiry" aria-labelledby="product-inquiry-title">
       <div class="cta-box">
-        <h3>Discuss a configuration or OEM project</h3>
-        <p>We evaluate integration against your architecture, not a brochure. Send the topology or requirement and we'll return a technical assessment and a scoped offer.</p>
-        <a class="btn" href="mailto:alan@sagatele.com">Email alan@sagatele.com</a>
-        &nbsp;<a class="btn" href="/#/capabilities" style="background:var(--paper); color:var(--ink);">Back to Capabilities</a>
+        <h3 id="product-inquiry-title">Ask about this product</h3>
+        <p>Share your target configuration, application, quantity, and technical requirements. We’ll review the fit and outline next steps.</p>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:alan@sagatele.com?subject=Product%20Inquiry%3A%20STC-448XGGM&amp;body=I%20am%20interested%20in%20STC-448XGGM.%0A%0AApplication%3A%20%0AConfiguration%20or%20requirements%3A%20%0AQuantity%3A%20" aria-label="Email Saga Telecom about STC-448XGGM">Email about STC-448XGGM</a>
+          <a class="btn btn-secondary" href="/#/capabilities">Back to Capabilities</a>
+        </div>
       </div>
     </section>
   </div>
 
-    <section style="padding-bottom:40px;">
+  <div class="wrap">
+    <section class="explore-section" style="padding-bottom:40px;">
       <div class="section-title">Explore more products</div>
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:32px;">
+      <div class="related-product-grid">
               <div style="border:1px solid var(--rule-light); padding:14px 16px; background:var(--paper);"><a href="/products/sti-488xggpm2b-2bt.html" style="text-decoration:none; color:inherit;"><div class="cat" style="margin-bottom:4px; color:#777;">STI — Industrial Networking</div><div style="font-weight:700; font-size:15px;">STI-488XGGPM2B-2BT</div></a></div>
               <div style="border:1px solid var(--rule-light); padding:14px 16px; background:var(--paper);"><a href="/products/stc-424xggpm-280w.html" style="text-decoration:none; color:inherit;"><div class="cat" style="margin-bottom:4px; color:#777;">STC — Commercial Ethernet</div><div style="font-weight:700; font-size:15px;">STC-424XGGPM-280W</div></a></div>
               <div style="border:1px solid var(--rule-light); padding:14px 16px; background:var(--paper);"><a href="/products/sth-2c12xf12xe-hsi.html" style="text-decoration:none; color:inherit;"><div class="cat" style="margin-bottom:4px; color:#777;">STH — Core & Aggregation</div><div style="font-weight:700; font-size:15px;">STH-2C12XF12XE-HSI</div></a></div>
@@ -213,6 +246,7 @@
               <li><a href="/insights/marvell-vs-generic-switches.html" style="color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);">Marvell vs. Generic Access Layer Switches</a></li>
       </ul>
     </section>
+  </div>
 
 </main>
 
